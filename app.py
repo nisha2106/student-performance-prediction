@@ -14,7 +14,29 @@ st.set_page_config(
 # -----------------------------
 # Load ML Model
 # -----------------------------
-model = joblib.load("student_risk_model.pkl")
+from sklearn.ensemble import RandomForestClassifier
+
+data = pd.read_csv("student_performance.csv")
+
+X = data[
+    [
+        "attendance",
+        "internal_marks",
+        "assignment_score",
+        "study_hours",
+        "gpa",
+        "previous_failures"
+    ]
+]
+
+y = data["risk"]
+
+model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=42
+)
+
+model.fit(X, y)
 
 # -----------------------------
 # Title
